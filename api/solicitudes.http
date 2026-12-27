@@ -1,0 +1,28 @@
+### Correcta
+POST http://localhost:3001/solicitudes
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "correo": "ana@ejemplo.cl",
+  "idea": "Tanjiro en estilo tradicional",
+  "tamanoCm": 15,
+  "zonaCuerpo": "antebrazo"
+}
+
+### Sin contacto: debe fallar
+POST http://localhost:3001/solicitudes
+Content-Type: application/json
+
+{ "nombre": "Ana", "idea": "Una rosa" }
+
+### Intento de trampa: el estado debe quedar en NUEVA
+POST http://localhost:3001/solicitudes
+Content-Type: application/json
+
+{
+  "nombre": "Pepe",
+  "telefono": "+56 912345678",
+  "idea": "Un lobo",
+  "estado": "FINALIZADA"
+}
