@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.log
+
+# Claves: nunca se suben
+.env
+.env.*
+!.env.example
