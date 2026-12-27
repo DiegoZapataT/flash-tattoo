@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tatuador {
+  id        Int       @id @default(autoincrement())
+  nombre    String
+  correo    String    @unique
+  claveHash String
+  creadoEn  DateTime  @default(now())
+  trabajos  Trabajo[]
+}
+
+model Estilo {
+  id       Int       @id @default(autoincrement())
+  nombre   String    @unique
+  trabajos Trabajo[]
+}
+
+model Tema {
+  id       Int       @id @default(autoincrement())
+  nombre   String    @unique
+  trabajos Trabajo[]
+}
+
+model Trabajo {
+  id          Int        @id @default(autoincrement())
+  titulo      String
+  descripcion String?
+  publicado   Boolean    @default(false)
+  creadoEn    DateTime   @default(now())
+  tatuador    Tatuador   @relation(fields: [tatuadorId], references: [id])
+  tatuadorId  Int
+  estilo      Estilo     @relation(fields: [estiloId], references: [id])
+  estiloId    Int
+  temas       Tema[]
+  fotos       Foto[]
+  solicitud   Solicitud? @relation(fields: [solicitudId], references: [id])
+  solicitudId Int?       @unique
+
+  @@index([estiloId])
+}
+
+enum TipoFoto {
+  DISENO
+  RESULTADO
+}
+
+model Foto {
+  id        Int      @id @default(autoincrement())
+  url       String
+  tipo      TipoFoto
+  trabajo   Trabajo  @relation(fields: [trabajoId], references: [id], onDelete: Cascade)
+  trabajoId Int
+
+  @@index([trabajoId])
+}
+
+enum EstadoSolicitud {
+  NUEVA
+  EN_REVISION
+  EN_CONVERSACION
+  AGENDADA
+  FINALIZADA
+  RECHAZADA
+  CANCELADA
+}
+
+model Solicitud {
+  id             Int             @id @default(autoincrement())
+  nombre         String
+  correo         String?
+  telefono       String?
+  idea           String
+  fotoReferencia String?
+  tamanoCm       Int?
+  zonaCuerpo     String?
+  aColor         Boolean?
+  fechaPreferida DateTime?       @db.Date
+  estado         EstadoSolicitud @default(NUEVA)
+  motivoRechazo  String?
+  creadaEn       DateTime        @default(now())
+  actualizadaEn  DateTime        @updatedAt
+  trabajo        Trabajo?
+
+  @@index([estado])
+}
