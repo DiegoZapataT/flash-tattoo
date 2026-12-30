@@ -24,10 +24,15 @@ export class SolicitudesService {
     });
   }
 
-  listar() {
-    return this.prisma.solicitud.findMany({
+  async listar() {
+    const solicitudes = await this.prisma.solicitud.findMany({
       orderBy: { creadaEn: 'desc' },
     });
+
+    return solicitudes.map((solicitud) => ({
+      ...solicitud,
+      siguientes: transiciones[solicitud.estado],
+    }));
   }
 
   async cambiarEstado(id: number, { estado, motivo }: CambiarEstadoDto) {
