@@ -1,0 +1,19 @@
+### Sin token: 401
+GET http://localhost:3001/solicitudes
+
+### Clave mala: 401
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{ "correo": "demo@flash.cl", "clave": "incorrecta" }
+
+### Login correcto: 200 y un token
+# @name login
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{ "correo": "demo@flash.cl", "clave": "{{$dotenv CLAVE_DEMO}}" }
+
+### Con token: 200 y la lista
+GET http://localhost:3001/solicitudes
+Authorization: Bearer {{login.response.body.token}}

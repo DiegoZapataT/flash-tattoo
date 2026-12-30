@@ -16,4 +16,10 @@ export class SolicitudesService {
       select: { id: true, estado: true, creadaEn: true },
     });
   }
+
+  listar() {
+    return this.prisma.solicitud.findMany({
+      orderBy: { creadaEn: 'desc' },
+    });
+  }
 }

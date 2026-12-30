@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import * as argon2 from 'argon2';
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -33,13 +34,17 @@ const trabajos = [
 ];
 
 async function main() {
+  const clave = process.env.CLAVE_DEMO;
+  if (!clave) throw new Error('Falta CLAVE_DEMO en .env');
+
+  const claveHash = await argon2.hash(clave);
   const tatuador = await prisma.tatuador.upsert({
     where: { correo: 'demo@flash.cl' },
-    update: {},
+    update: { claveHash },
     create: {
       nombre: 'Artista de ejemplo',
       correo: 'demo@flash.cl',
-      claveHash: 'sin-clave', // La creamos cuando hagamos el login
+      claveHash,
     },
   });
 
