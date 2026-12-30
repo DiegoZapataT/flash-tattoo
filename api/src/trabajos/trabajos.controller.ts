@@ -10,4 +10,9 @@ export class TrabajosController {
   listar(@Query() filtros: FiltrarTrabajosDto) {
     return this.trabajos.listarPublicados(filtros);
   }
+
+  @Get('estilos')
+  listarEstilos() {
+    return this.trabajos.listarEstilos();
+  }
 }

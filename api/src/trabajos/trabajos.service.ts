@@ -28,4 +28,14 @@ export class TrabajosService {
       orderBy: { creadoEn: 'desc' },
     });
   }
+
+  async listarEstilos() {
+    const estilos = await this.prisma.estilo.findMany({
+      where: { trabajos: { some: { publicado: true } } },
+      select: { nombre: true },
+      orderBy: { nombre: 'asc' },
+    });
+
+    return estilos.map((estilo) => estilo.nombre);
+  }
 }

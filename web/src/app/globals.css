@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
+/* Permite usar dark: en Tailwind cuando el tema es oscuro */
+@custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #e3cf9f;
+  --tinta: #1d1a16;
+  --rojo: #b02a20;
+}
+
+[data-tema="oscuro"] {
+  --fondo: #16130f;
+  --tinta: #ead9ae;
+  --rojo: #d8443a;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-work-sans);
+  --font-cartel: var(--font-bowlby);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-fondo: var(--fondo);
+  --color-tinta: var(--tinta);
+  --color-rojo: var(--rojo);
+  --color-papel: #e3cf9f;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.titulo-flash {
+  -webkit-text-stroke: clamp(1.5px, 0.25vw, 3px) var(--tinta);
+  paint-order: stroke fill;
 }

@@ -7,30 +7,13 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 const trabajos = [
-  {
-    titulo: 'Guerrero de anime',
-    estilo: 'Tradicional',
-    temas: ['Anime', 'Personajes'],
-    publicado: true,
-  },
-  {
-    titulo: 'Lobo entre pinos',
-    estilo: 'Blackwork',
-    temas: ['Animales', 'Naturaleza'],
-    publicado: true,
-  },
-  {
-    titulo: 'Rosa y daga',
-    estilo: 'Tradicional',
-    temas: ['Flores'],
-    publicado: true,
-  },
-  {
-    titulo: 'Diseño en borrador',
-    estilo: 'Realismo',
-    temas: ['Animales'],
-    publicado: false,
-  },
+  { titulo: 'Polilla', estilo: 'Tradicional', temas: ['Animales'], dibujo: 'polilla', publicado: true },
+  { titulo: 'Daga', estilo: 'Tradicional', temas: ['Objetos'], dibujo: 'daga', publicado: true },
+  { titulo: 'Rosa', estilo: 'Tradicional', temas: ['Flores'], dibujo: 'rosa', publicado: true },
+  { titulo: 'Lobo', estilo: 'Blackwork', temas: ['Animales'], dibujo: 'lobo', publicado: true },
+  { titulo: 'Vela', estilo: 'Neotradicional', temas: ['Objetos'], dibujo: 'vela', publicado: true },
+  { titulo: 'Ojo que llora', estilo: 'Neotradicional', temas: ['Místico'], dibujo: 'ojo', publicado: true },
+  { titulo: 'Diseño en borrador', estilo: 'Realismo', temas: ['Animales'], dibujo: 'daga', publicado: false },
 ];
 
 async function main() {
@@ -51,11 +34,12 @@ async function main() {
   // Borra los trabajos de ejemplo para no repetirlos
   await prisma.trabajo.deleteMany({ where: { tatuadorId: tatuador.id } });
 
-  for (const { titulo, publicado, estilo, temas } of trabajos) {
+  for (const { titulo, publicado, estilo, temas, dibujo } of trabajos) {
     await prisma.trabajo.create({
       data: {
         titulo,
         publicado,
+        fotos: { create: { url: `/demo/${dibujo}.svg`, tipo: 'DISENO' } },
         tatuador: { connect: { id: tatuador.id } },
         estilo: {
           connectOrCreate: {
