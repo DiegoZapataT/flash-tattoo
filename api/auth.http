@@ -17,3 +17,24 @@ Content-Type: application/json
 ### Con token: 200 y la lista
 GET http://localhost:3001/solicitudes
 Authorization: Bearer {{login.response.body.token}}
+
+### Salto prohibido: 409
+PATCH http://localhost:3001/solicitudes/1/estado
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "estado": "FINALIZADA" }
+
+### Pasar a revisión: 200
+PATCH http://localhost:3001/solicitudes/1/estado
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "estado": "EN_REVISION" }
+
+### Rechazar con motivo: 200
+PATCH http://localhost:3001/solicitudes/1/estado
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "estado": "RECHAZADA", "motivo": "No hago ese estilo" }

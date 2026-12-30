@@ -1,6 +1,13 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CambiarEstadoDto } from './dto/cambiar-estado.dto.js';
 import { CrearSolicitudDto } from './dto/crear-solicitud.dto.js';
+import { transiciones } from './transiciones.js';
 
 @Injectable()
 export class SolicitudesService {
@@ -20,6 +27,30 @@ export class SolicitudesService {
   listar() {
     return this.prisma.solicitud.findMany({
       orderBy: { creadaEn: 'desc' },
+    });
+  }
+
+  async cambiarEstado(id: number, { estado, motivo }: CambiarEstadoDto) {
+    const solicitud = await this.prisma.solicitud.findUnique({
+      where: { id },
+    });
+
+    if (!solicitud) {
+      throw new NotFoundException('No existe esa solicitud');
+    }
+
+    if (!transiciones[solicitud.estado].includes(estado)) {
+      throw new ConflictException(
+        `No se puede pasar de ${solicitud.estado} a ${estado}`,
+      );
+    }
+
+    return this.prisma.solicitud.update({
+      where: { id },
+      data: {
+        estado,
+        motivoRechazo: estado === 'RECHAZADA' ? motivo : undefined,
+      },
     });
   }
 }
