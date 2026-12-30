@@ -24,6 +24,10 @@
   --color-tinta: var(--tinta);
   --color-rojo: var(--rojo);
   --color-papel: #e3cf9f;
+  --color-negro: #1d1a16;
+  --color-verde: #2c5b47;
+  --color-mostaza: #d6982b;
+  --color-crema: #fbf1d8;
 }
 
 body {
@@ -35,4 +39,8 @@ body {
 .titulo-flash {
   -webkit-text-stroke: clamp(1.5px, 0.25vw, 3px) var(--tinta);
   paint-order: stroke fill;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

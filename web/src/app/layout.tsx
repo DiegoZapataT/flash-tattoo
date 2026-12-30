@@ -34,6 +34,7 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${workSans.variable} ${bowlby.variable}`}
     >
       <body className="font-sans text-[17px] antialiased">
