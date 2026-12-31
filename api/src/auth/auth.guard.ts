@@ -6,13 +6,14 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
+export type PeticionPrivada = Request & { tatuadorId: number };
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(private readonly jwt: JwtService) {}
 
   async canActivate(contexto: ExecutionContext) {
-    const peticion = contexto.switchToHttp().getRequest<Request>();
+    const peticion = contexto.switchToHttp().getRequest<PeticionPrivada>();
     const [tipo, token] = peticion.headers.authorization?.split(' ') ?? [];
 
     if (tipo !== 'Bearer' || !token) {
@@ -20,7 +21,8 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      await this.jwt.verifyAsync(token);
+      const { sub } = await this.jwt.verifyAsync<{ sub: number }>(token);
+      peticion.tatuadorId = sub;
       return true;
     } catch {
       throw new UnauthorizedException('Tu sesión no es válida o venció');

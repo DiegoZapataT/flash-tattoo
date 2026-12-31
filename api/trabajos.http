@@ -1,0 +1,50 @@
+### Entrar
+# @name login
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{ "correo": "demo@flash.cl", "clave": "{{$dotenv CLAVE_DEMO}}" }
+
+### Mis diseños: 200, incluye el borrador
+GET http://localhost:3001/trabajos/mios
+Authorization: Bearer {{login.response.body.token}}
+
+### Crear oculto: 201
+# @name crear
+POST http://localhost:3001/trabajos
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "titulo": "Serpiente",
+  "estilo": "blackwork",
+  "foto": "https://prueba.public.blob.vercel-storage.com/serpiente.png",
+  "publicado": false
+}
+
+### Cambiar el título: 200
+PATCH http://localhost:3001/trabajos/{{crear.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "titulo": "Serpiente enroscada" }
+
+### Foto de otro sitio: 400
+PATCH http://localhost:3001/trabajos/{{crear.response.body.id}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "foto": "https://otro-sitio.com/foto.png" }
+
+### Diseño que no existe: 404
+PATCH http://localhost:3001/trabajos/99999
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "titulo": "Nada" }
+
+### Crear sin token: 401
+POST http://localhost:3001/trabajos
+Content-Type: application/json
+
+{}
