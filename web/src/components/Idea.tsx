@@ -13,6 +13,9 @@ export default function Idea() {
         <p className="mt-4 max-w-[380px] text-xl">
           No necesitas tener el dibujo listo. Con una idea ya podemos partir.
         </p>
+        <p className="mt-4 max-w-[380px]">
+          Esto es una demostración: no uses datos personales reales.
+        </p>
       </div>
 
       <FormularioIdea />
